@@ -14,6 +14,7 @@
   <strong>Evaluate COM in local MuJoCo. Watch both cameras and score each episode on your machine.</strong>
 </p>
 <p align="center">
+  <a href="#live-libero-pro-ood-rollouts">Live Demos</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#verified-benchmark-highlights">Results</a> ·
@@ -21,6 +22,27 @@
   <a href="#batch-evaluation">Batch evaluation</a> ·
   <a href="#custom-policies">Custom policies</a>
 </p>
+
+## Live LIBERO-PRO OOD Rollouts
+
+Both rollouts below were executed live in **MuJoCo** through this public SDK connected to the protected **COM** evaluation API. **Emerald** marks fast System 1 control; **amber** marks System 2 deliberative visual replanning.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/demo_spatial_swap.gif" width="100%" alt="COM live MuJoCo rollout on LIBERO-Spatial Swap: pick the black bowl from table center and place it on the plate — SUCCESS in 109 steps with 4 System 2 calls">
+      <br>
+      <strong>LIBERO-Spatial · Swap</strong><br>
+      <sub><em>"pick the akita black bowl from table center and place it on the plate"</em><br><strong>SUCCESS</strong> · 109 steps · 4 System 2 calls</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/demo_goal_task.gif" width="100%" alt="COM live MuJoCo rollout on LIBERO-Goal Task: put the wine bottle on the plate — SUCCESS in 142 steps with 5 System 2 calls">
+      <br>
+      <strong>LIBERO-Goal · Task</strong><br>
+      <sub><em>"put the wine bottle on the plate"</em><br><strong>SUCCESS</strong> · 142 steps · 5 System 2 calls</sub>
+    </td>
+  </tr>
+</table>
 
 ## Quickstart
 
@@ -49,21 +71,6 @@ python examples/run_demo.py --mock --dry-run-sim \
 For MP4 support, run `just install` or `python -m pip install -e '.[video]'`. The Python CLI defaults to `artifacts/demo.mp4` and falls back to GIF if the video dependencies are unavailable. The `just demo` recipe always requests a GIF.
 
 </details>
-
-### Dual-view HUD preview
-
-<p align="center">
-  <img src="assets/demo_hud_preview.gif" width="800" alt="COM · Count on Me HUD showing the agent and wrist views, amber planning badge, emerald autonomous badge, step progress, latency and cumulative System 2 calls">
-  <br>
-  <sub>24 synthetic steps · Amber marks System 2 planning. Emerald marks System 1 control.</sub>
-</p>
-
-To reproduce the 24-step preview, run `python examples/run_demo.py --mock --dry-run-sim --max-steps 24 --video-out artifacts/preview.gif`.
-
-Watch the step counter advance with each control. The mode and latency update when a new action chunk arrives. Add `--live` to the Python command for a desktop preview with Tk.
-
-> [!NOTE]
-> The preview uses the offline mock policy. Synthetic runs ignore actions and record `success: null`. They never count toward success rate. Real runs use the same recorder with MuJoCo camera images.
 
 ## Philosophy
 

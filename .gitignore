@@ -14,7 +14,8 @@ artifacts/
 results/
 *.mp4
 *.gif
-!/assets/demo_hud_preview.gif
+!/assets/demo_spatial_swap.gif
+!/assets/demo_goal_task.gif
 *.pruned_init
 *.pt
 *.pth
