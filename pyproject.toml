@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dual-vla-demo"
+version = "1.0.0"
+description = "Dual-System VLA evaluation client and local LIBERO rollout harness"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["numpy>=1.21", "Pillow>=10.1", "requests>=2.25"]
+
+[project.optional-dependencies]
+video = ["imageio>=2.31", "imageio-ffmpeg>=0.4.9"]
+test = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["dual_vla"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
