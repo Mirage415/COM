@@ -75,8 +75,11 @@ class DualViewRecorder:
         accent = AMBER if planning else GREEN
         badge = "SYSTEM 2 · PLANNING" if planning else "SYSTEM 1 · AUTONOMOUS"
         draw.rectangle((16, 18, 20, 29), fill=accent)
-        draw.text((30, 24), "DUAL-SYSTEM VLA", font=small, fill=WHITE, anchor="lm")
-        draw.text((192, 24), _fit(self.label, small, 320), font=small, fill=MUTED, anchor="lm")
+        brand = "COM · COUNT ON ME"
+        draw.text((30, 24), brand, font=small, fill=WHITE, anchor="lm")
+        label_x = max(192, 30 + round(small.getlength(brand)) + 24)
+        draw.text((label_x, 24), _fit(self.label, small, 512 - label_x),
+                  font=small, fill=MUTED, anchor="lm")
         draw.rounded_rectangle((538, 9, 783, 39), 15, fill="#382d20" if planning else "#10322f")
         draw.ellipse((553, 21, 559, 27), fill=accent)
         draw.text((671, 24), badge, font=_font(14, True), fill=accent, anchor="mm")
@@ -142,7 +145,7 @@ class DualViewRecorder:
         try:
             if self._window is None:
                 self._window = tk.Tk()
-                self._window.title("Dual-System VLA")
+                self._window.title("COM · Count on Me")
                 self._window.protocol("WM_DELETE_WINDOW", self._dismiss)
                 self._panel = tk.Label(self._window, borderwidth=0)
                 self._panel.pack()

@@ -1,4 +1,4 @@
-"""Public Dual-System VLA evaluation interface."""
+"""Public evaluation interface for COM (Count on Me), a Dual-System VLA."""
 
 from .client import BasePolicy, EvaluationError, LocalMockPolicy, RemoteDualSystemPolicy
 from .hud import DualViewRecorder

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="304" viewBox="0 0 1200 304" role="img" aria-labelledby="title desc">
-  <title id="title">Next-generation System 1 v3.1 closed-loop tracking over 30 physical steps</title>
+  <title id="title">COM · System 1 (v3.1) Closed-Loop 6-DoF Tracking</title>
   <desc id="desc">The controller achieved 100% gripper compliance. Median 3D position error was 12.8 millimetres and median 3D rotation error was 2.01 degrees.</desc>
   <defs>
     <linearGradient id="night" x2="1" y2=".55">
@@ -17,10 +17,8 @@
   </defs>
   <rect width="1200" height="304" rx="24" fill="url(#night)"/>
   <g font-family="Arial, Liberation Sans, sans-serif" fill="#f1f7ff">
-    <text x="32" y="53" font-size="26" font-weight="700">Next-Gen System 1</text>
-    <rect x="282" y="26" width="70" height="35" rx="17.5" fill="#2a3156" stroke="#535d90"/>
-    <text x="317" y="50" text-anchor="middle" font-size="18" font-weight="700" fill="#c3c9ff">v3.1</text>
-    <text x="1168" y="52" text-anchor="end" font-size="20" fill="#c4d2eb">Closed-Loop 30-Step Physical Tracking</text>
+    <text x="32" y="53" font-size="27" font-weight="700"><tspan fill="#67f4c5">COM</tspan> · System 1 (v3.1) Closed-Loop 6-DoF Tracking</text>
+    <text x="1168" y="52" text-anchor="end" font-size="20" fill="#c4d2eb">30-step physical evaluation</text>
     <rect x="24" y="84" width="372" height="196" rx="19" fill="url(#green)" stroke="#20635d"/>
     <rect x="414" y="84" width="372" height="196" rx="19" fill="url(#blue)" stroke="#2b577d"/>
     <rect x="804" y="84" width="372" height="196" rx="19" fill="url(#purple)" stroke="#584e86"/>
@@ -53,7 +51,7 @@
       <text x="828" y="211">Median 3D Rotation Error</text>
     </g>
     <g font-size="16" fill="#c6d5e9">
-      <text x="48" y="246">Zero hardcoded overrides · full closed-loop</text>
+      <text x="48" y="246">End-to-end learned · full closed-loop</text>
       <text x="438" y="246">1.28 cm median error · 6-DoF tracking</text>
       <text x="828" y="246">Full SO(3) orientation fidelity</text>
     </g>

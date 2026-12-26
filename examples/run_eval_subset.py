@@ -40,7 +40,7 @@ def report(directory: Path, config: dict, rows: list[dict]) -> None:
     save(directory / "report.json", {"config": config, "summary": stats, "episodes": rows})
     rate = f"{stats['success_rate_pct']:.2f}%" if stats["scored"] else "Unscored"
     lines = [
-        "# Dual-System VLA · Evaluation subset", "",
+        "# COM (Count on Me) · Evaluation subset", "",
         f"**{config['policy']}** · {stats['completed']} / {len(config['tasks']) * len(config['seeds'])} episodes",
         "",
         "| Success Rate | Avg Steps | Avg S2 Calls | Wall Time |",

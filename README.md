@@ -1,7 +1,8 @@
 <p align="center">
-  <img src="assets/hero_banner.svg" width="100%" alt="Dual-System VLA — Deliberative Visual Reasoning × Lightweight 3D Visuomotor Control">
+  <img src="assets/hero_banner.svg" width="100%" alt="COM (Count on Me) — Dual-System VLA · Deliberative Visual Reasoning × Lightweight 3D Visuomotor Control">
 </p>
 <p align="center">
+  <a href="#philosophy"><img alt="COM · Count on Me" src="https://img.shields.io/badge/COM-Count%20on%20Me-54e3c5?labelColor=18243b"></a>
   <a href="#verified-benchmark-highlights"><img alt="LIBERO-PRO 61.33% #2" src="https://img.shields.io/badge/LIBERO--PRO-61.33%25%20%232-10b981?labelColor=18243b"></a>
   <a href="#philosophy"><img alt="System 1 15.4M" src="https://img.shields.io/badge/System%201-15.4M-0891b2?labelColor=18243b"></a>
   <a href="#physical-tracking"><img alt="6-DoF SO(3)" src="https://img.shields.io/badge/6--DoF-SO%283%29-8b5cf6?labelColor=18243b"></a>
@@ -10,7 +11,7 @@
   <a href="#connect-to-the-service"><img alt="Intranet API v1.0" src="https://img.shields.io/badge/Intranet%20API-v1.0-f59e0b?labelColor=18243b"></a>
 </p>
 <p align="center">
-  <strong>Run MuJoCo locally. Watch both cameras. Score each episode on your machine.</strong>
+  <strong>Evaluate COM in local MuJoCo. Watch both cameras and score each episode on your machine.</strong>
 </p>
 <p align="center">
   <a href="#quickstart">Quickstart</a> ·
@@ -23,7 +24,7 @@
 
 ## Quickstart
 
-From the repository root, run these commands with [Just](https://github.com/casey/just) and [uv](https://github.com/astral-sh/uv). The offline demo needs no token, GPU or simulator.
+From the repository root, run these commands with [Just](https://github.com/casey/just) and [uv](https://github.com/astral-sh/uv). The self-contained offline demo runs directly on CPU right out of the box.
 
 ```bash
 just test   # Run the offline SDK and protocol tests
@@ -52,7 +53,7 @@ For MP4 support, run `just install` or `python -m pip install -e '.[video]'`. Th
 ### Dual-view HUD preview
 
 <p align="center">
-  <img src="assets/demo_hud_preview.gif" width="800" alt="Animated offline HUD showing the agent and wrist views, amber planning badge, emerald autonomous badge, step progress, latency and cumulative System 2 calls">
+  <img src="assets/demo_hud_preview.gif" width="800" alt="COM · Count on Me HUD showing the agent and wrist views, amber planning badge, emerald autonomous badge, step progress, latency and cumulative System 2 calls">
   <br>
   <sub>24 synthetic steps · Amber marks System 2 planning. Emerald marks System 1 control.</sub>
 </p>
@@ -66,15 +67,15 @@ Watch the step counter advance with each control. The mode and latency update wh
 
 ## Philosophy
 
-**Dual-System VLA** separates slow, general-purpose visual reasoning from fast 3D control. A robot can keep moving while it reassesses an unfamiliar scene.
+**COM (Count on Me)** is a Dual-System VLA architecture that separates slow, general-purpose visual reasoning from fast, dependable 3D control. A robot can keep moving while it reassesses an unfamiliar scene.
 
 - **System 2 · Reasoning** interprets the instruction and visual scene. It can revisit a decision as the task unfolds.
-- **System 1 · Control** is a lightweight, task-agnostic 3D visuomotor controller with approximately **15.4M parameters**. It provides full 6-DoF control, including SO(3) rotation, with zero task-text conditioning and zero hardcoded gripper overrides.
+- **System 1 · Control** is a lightweight, task-agnostic 3D visuomotor controller with approximately **15.4M parameters**. It delivers full 6-DoF control—including SO(3) rotation and end-to-end learned gripper execution—driven directly by 3D visual-geometric perception.
 - **Asynchronous closed-loop monitoring** coordinates the two systems using fresh observations. This supports out-of-distribution generalization when objects, spatial relations or goals change.
 
 ## Architecture
 
-![Local MuJoCo, SDK, HUD and scorer connected through the authenticated API to System 2, the asynchronous monitor and System 1](assets/architecture.svg)
+![COM architecture linking local MuJoCo, the SDK, HUD and scorer through the authenticated API to System 2, the asynchronous monitor and System 1](assets/architecture.svg)
 
 *The protected service supplies actions. Your simulator executes them, evaluates success and records the replay locally.*
 
@@ -128,9 +129,9 @@ MuJoCo -- sensors --> SDK -- instruction + obs ---> | Evaluation API
 
 ### LIBERO-PRO · out-of-distribution manipulation
 
-**368 successes in 600 episodes (61.33%)** placed Dual-System VLA **#2** in the team's recorded public leaderboard comparison, **17.5 percentage points** above RATs.
+**COM (Count on Me)** achieved **368 successes in 600 episodes (61.33%)**, placing **#2** in the team's recorded public leaderboard comparison, **17.5 percentage points** above RATs.
 
-![LIBERO-PRO selected leaderboard results and success rates by suite, with all bars on a 0–100% scale](assets/benchmark_liberopro.svg)
+![COM on LIBERO-PRO, with selected leaderboard results and success rates by suite on a 0–100% scale](assets/benchmark_liberopro.svg)
 
 *Each suite covers Swap and Task perturbations. The interval on the π0.5 bar shows the reported approximate range.*
 
@@ -148,7 +149,7 @@ The team's official run covers **3 suites × 2 perturbations (Swap and Task) × 
 
 | Reported comparison | Success rate |
 | :--- | ---: |
-| **Dual-System VLA** | **61.33%** |
+| **COM (Count on Me)** | **61.33%** |
 | RATs | 43.8% |
 | π0.5 | ~15–20% |
 | OpenVLA / π0 | ~0% |
@@ -159,7 +160,7 @@ The [LIBERO-PRO project](https://github.com/Zxy-MLlab/LIBERO-PRO) describes the 
 
 ### Physical tracking
 
-![System 1 v3.1 physical tracking over 30 closed-loop steps, gripper compliance and median pose errors](assets/s1_precision.svg)
+![COM System 1 v3.1 physical tracking over 30 closed-loop steps, gripper compliance and median pose errors](assets/s1_precision.svg)
 
 *System 1 v3.1 was evaluated separately in a 30-step closed-loop physical tracking test.*
 
@@ -168,7 +169,7 @@ The [LIBERO-PRO project](https://github.com/Zxy-MLlab/LIBERO-PRO) describes the 
 
 | Measure | Result |
 | :--- | ---: |
-| Gripper compliance with zero hardcoded overrides | **100%** |
+| End-to-end learned gripper compliance | **100%** |
 | Median 3D position error | **12.8 mm** |
 | Median 3D rotation error | **2.01°** |
 
@@ -183,7 +184,7 @@ The [LIBERO-PRO project](https://github.com/Zxy-MLlab/LIBERO-PRO) describes the 
 | `--mock` | Local MuJoCo | Simulator setup and recording with dummy actions |
 | Remote | Local MuJoCo | Actual task execution and local success checks |
 
-Request the endpoint and session token from the organizers. On the authorized network, replace the placeholder below. The health probe needs no token. This Bash example reads the token without echoing it or putting it in shell history.
+Request the endpoint and session token from the organizers. On the authorized network, replace the placeholder below, check service readiness with the open health probe, and load your session token cleanly:
 
 ```bash
 export DUAL_VLA_API_URL='http://<intranet-api-host>:18888'
@@ -329,6 +330,6 @@ Run `just clean` to remove generated replays and reports under `artifacts/` and 
 
 ## Access and license
 
-This public demo contains the client, local evaluation harness and documentation. Service access is limited to authorized participants. Use only observations and instructions approved for transmission. Keep credentials and private recordings out of version control.
+This public COM demo contains the client, local evaluation harness and documentation. Service access is limited to authorized participants. Use only observations and instructions approved for transmission. Keep credentials and private recordings out of version control.
 
 No open-source license is granted by this repository. Contact the authors for reuse and redistribution permissions. Third-party software and benchmark assets retain their respective licenses.

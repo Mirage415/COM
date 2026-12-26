@@ -426,5 +426,7 @@ def test_scored_batch(tmp_path, simulator, monkeypatch):
     assert report["summary"]["success_rate_pct"] == 100
     assert report["summary"]["successes"] == report["summary"]["scored"] == 4
     assert report["summary"]["avg_steps"] == 3 and report["summary"]["avg_s2_calls"] == 1
-    assert "100.00%" in (tmp_path / "report.md").read_text(encoding="utf-8")
+    markdown = (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert markdown.startswith("# COM (Count on Me) · Evaluation subset")
+    assert "100.00%" in markdown
     assert str(tmp_path) not in json.dumps(report)
