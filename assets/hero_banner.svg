@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="356" viewBox="0 0 1200 356" role="img" aria-labelledby="title desc">
+  <title id="title">Dual-System VLA</title>
+  <desc id="desc">A robotic arm reaches for a gold cube. Four highlights summarize the OOD benchmark and controller evaluation.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".5">
+      <stop stop-color="#0b1120"/><stop offset=".59" stop-color="#111c36"/><stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="teal">
+      <stop stop-color="#13e8ce" stop-opacity=".21"/><stop offset="1" stop-color="#13e8ce" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet">
+      <stop stop-color="#795cff" stop-opacity=".38"/><stop offset="1" stop-color="#795cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#ffad39" stop-opacity=".38"/><stop offset="1" stop-color="#ffad39" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleInk">
+      <stop stop-color="#67f5d0"/><stop offset="1" stop-color="#52cfff"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".35" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".5" stop-color="#c3d5ff"/><stop offset="1" stop-color="#89a0de"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".4" y2="1">
+      <stop stop-color="#9297ff"/><stop offset="1" stop-color="#374f97"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#95c7ff" opacity=".25"/>
+    </pattern>
+    <clipPath id="crop"><rect width="1200" height="356" rx="24"/></clipPath>
+    <g id="joint">
+      <circle r="20" fill="#303f78" stroke="#bed7ff" stroke-width="3"/>
+      <circle r="13" fill="#111f40" stroke="#758dc5" stroke-width="2"/>
+      <circle r="7" fill="#58e5db"/><circle r="3" fill="#cbfff9"/>
+    </g>
+  </defs>
+  <g clip-path="url(#crop)">
+    <rect width="1200" height="356" fill="url(#night)"/>
+    <ellipse cx="175" cy="-40" rx="435" ry="248" fill="url(#teal)"/>
+    <ellipse cx="1008" cy="122" rx="335" ry="286" fill="url(#violet)"/>
+    <rect x="780" width="420" height="227" fill="url(#dots)"/>
+    <g fill="none" stroke="#829bfa" stroke-opacity=".36">
+      <ellipse cx="990" cy="123" rx="205" ry="81" transform="rotate(-19 990 123)"/>
+      <ellipse cx="990" cy="123" rx="184" ry="101" transform="rotate(16 990 123)" stroke-dasharray="3 7"/>
+      <path d="M797 194H1162M825 187H1134M859 179H1100" stroke="#6de6ee"/>
+    </g>
+    <circle cx="1132" cy="30" r="4" fill="#ada9ff"/>
+    <circle cx="806" cy="202" r="4" fill="#5aeee1"/>
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <!-- Grasp target and reticle -->
+      <circle cx="900" cy="169" r="65" fill="url(#sun)"/>
+      <path d="M873 160v-8h8m38 0h8v8m0 23v8h-8m-38 0h-8v-8" fill="none" stroke="#ffe3a4" stroke-width="2"/>
+      <path d="m900 153 18 8-18 9-18-9Z" fill="#ffeaa9"/>
+      <path d="m882 161 18 9v19l-18-9Z" fill="#ffb44e"/>
+      <path d="m918 161-18 9v19l18-9Z" fill="#ee822f"/>
+      <!-- Robot base, articulated links and end effector -->
+      <path d="M1018 191h104l-8-14-24-9h-40l-24 9Z" fill="url(#metal)" stroke="#d2e1ff" stroke-width="2"/>
+      <path d="M1018 191h104v8h-104Z" fill="#5574bf"/>
+      <path d="M1037 194h66" stroke="#61ebdd" stroke-width="3"/>
+      <path d="M1047 167v-21a23 23 0 0 1 46 0v21Z" fill="url(#edge)" stroke="#9fbdf9" stroke-width="2"/>
+      <path d="m1054 153-57-77 23-24 65 77Z" fill="url(#edge)" stroke="#afbfff" stroke-width="2"/>
+      <path d="m1063 140-64-77 22-15 61 81Z" fill="url(#metal)"/>
+      <path d="m1036 87 23 29" stroke="#5469b5" stroke-width="5"/>
+      <path d="m1016 76-95 35-13-29 94-42Z" fill="url(#edge)" stroke="#8baaf7" stroke-width="2"/>
+      <path d="m1012 64-93 38-10-24 91-40Z" fill="url(#metal)" stroke="#ddecff" stroke-width="2"/>
+      <path d="m935 79 45-19" stroke="#6985c7" stroke-width="4"/>
+      <path d="M892 91h16v29h-16Z" fill="#93acd9"/>
+      <path d="M884 115h32v11h-32Z" fill="#6381bd" stroke="#c5e6ff" stroke-width="2"/>
+      <path d="m891 127-12 7v11m30-18 12 7v11" fill="none" stroke="#accced" stroke-width="6"/>
+      <path d="M880 140v6m40-6v6" stroke="#5ef8d5" stroke-width="4"/>
+      <use href="#joint" transform="translate(1070 141) scale(1.17)"/>
+      <use href="#joint" transform="translate(1006 56)"/>
+      <use href="#joint" transform="translate(904 92) scale(.79)"/>
+    </g>
+    <g font-family="Arial, Liberation Sans, sans-serif">
+      <g fill="none" stroke="#60ebd3" stroke-width="3" stroke-linejoin="round">
+        <path d="m48 46 14-8 14 8-14 8Z"/><path d="m48 53 14 8 14-8"/>
+      </g>
+      <text x="91" y="55" font-size="15" font-weight="700" letter-spacing="3" fill="#73eed7">ROBOT MANIPULATION  /  EVALUATION SDK</text>
+      <text x="44" y="135" font-size="80" font-weight="700" letter-spacing="-3" fill="#f7fbff">Dual-System <tspan fill="url(#titleInk)">VLA</tspan></text>
+      <text x="48" y="182" font-size="23" fill="#d1dcf2">Deliberative Visual Reasoning × Lightweight 3D Visuomotor Control</text>
+      <g font-weight="700">
+        <g transform="translate(40 224)">
+          <rect width="258" height="96" rx="22" fill="#103037" stroke="#24625e"/>
+          <text x="22" y="44" font-size="34" fill="#57f2c3">61.33%</text>
+          <text x="22" y="73" font-size="16" fill="#d5f6ef">LIBERO-PRO OOD (#2)</text>
+        </g>
+        <g transform="translate(312 224)">
+          <rect width="253" height="96" rx="22" fill="#102b44" stroke="#255379"/>
+          <text x="22" y="44" font-size="34" fill="#5edcff">15.4M</text>
+          <text x="22" y="73" font-size="16" fill="#d5ecff">Lightweight S1 Params</text>
+        </g>
+        <g transform="translate(579 224)">
+          <rect width="268" height="96" rx="22" fill="#272447" stroke="#504985"/>
+          <text x="22" y="44" font-size="34" fill="#c2a5ff">100%</text>
+          <text x="22" y="73" font-size="16" fill="#ede5ff">Zero-Hardcoded Gripper</text>
+        </g>
+        <g transform="translate(861 224)">
+          <rect width="299" height="96" rx="22" fill="#302739" stroke="#6e5142"/>
+          <text x="22" y="44" font-size="32" fill="#ffca77">12.8 mm / 2.01°</text>
+          <text x="22" y="73" font-size="16" fill="#ffebcc">6-DoF Closed-Loop Precision</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -170,7 +170,8 @@ class DualViewRecorder:
         if self._writer is not None:
             self._writer.append_data(np.asarray(frame))
         else:
-            self._frames.append(frame.quantize(colors=256, method=Image.Quantize.FASTOCTREE))
+            # Reserve one palette entry for transparent, unchanged pixels between frames.
+            self._frames.append(frame.quantize(colors=255, method=Image.Quantize.FASTOCTREE))
 
     def close(self) -> Path:
         if not self._closed:
@@ -181,7 +182,7 @@ class DualViewRecorder:
             elif self._frames:
                 self._frames[0].save(
                     self.path, save_all=True, append_images=self._frames[1:],
-                    duration=round(1000 / self.fps), loop=0, optimize=False,
+                    duration=round(1000 / self.fps), loop=0, optimize=True,
                 )
                 self._frames.clear()
         return self.path

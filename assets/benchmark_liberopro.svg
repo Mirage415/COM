@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="464" viewBox="0 0 1200 464" role="img" aria-labelledby="title desc">
+  <title id="title">LIBERO-PRO 600-episode OOD leaderboard and suite results</title>
+  <desc id="desc">Dual-System VLA achieved 61.33%, 17.5 points above RATs. Object scored 76.5%, Spatial 61.0% and Goal 46.5%. All bars use a zero to one hundred percent scale.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".6">
+      <stop stop-color="#0b1e2c"/><stop offset=".5" stop-color="#10192e"/><stop offset="1" stop-color="#191e3a"/>
+    </linearGradient>
+    <linearGradient id="ours"><stop stop-color="#24d6a2"/><stop offset="1" stop-color="#5de8fa"/></linearGradient>
+    <linearGradient id="emerald"><stop stop-color="#10b588"/><stop offset="1" stop-color="#60f4c0"/></linearGradient>
+    <linearGradient id="cyan"><stop stop-color="#428eff"/><stop offset="1" stop-color="#58e5ff"/></linearGradient>
+    <linearGradient id="amber"><stop stop-color="#ff9047"/><stop offset="1" stop-color="#ffd17b"/></linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#26f5b0" stop-opacity=".24"/><stop offset="1" stop-color="#26f5b0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="464" rx="24" fill="url(#night)"/>
+  <g fill="#111d31" stroke="#2a3e54">
+    <rect x="24" y="24" width="566" height="356" rx="18"/>
+    <rect x="610" y="24" width="566" height="356" rx="18"/>
+  </g>
+  <g font-family="Arial, Liberation Sans, sans-serif" fill="#f3f8ff">
+    <g font-size="24" font-weight="700">
+      <text x="57" y="68">LIBERO-PRO</text>
+      <text x="643" y="68">3 official LIBERO-PRO suites</text>
+    </g>
+    <g fill="#b5c7de" font-size="17">
+      <text x="57" y="95">600-episode OOD leaderboard · selected results</text>
+      <text x="643" y="95">200 episodes each · Swap &amp; Task</text>
+    </g>
+    <path d="M57 113h500m86 0h500" stroke="#2d3c54"/>
+    <ellipse cx="459" cy="64" rx="124" ry="45" fill="url(#halo)"/>
+    <rect x="362" y="42" width="195" height="35" rx="17.5" fill="#103b3e" stroke="#287564"/>
+    <text x="459" y="65" font-weight="700" font-size="17" text-anchor="middle" fill="#67f4c5">+17.5 pts vs RATs</text>
+
+    <!-- Each full track represents 100 percent. -->
+    <g fill="#26354d">
+      <rect x="57" y="162" width="500" height="13" rx="6.5"/>
+      <rect x="57" y="220" width="500" height="13" rx="6.5"/>
+      <rect x="57" y="278" width="500" height="13" rx="6.5"/>
+      <rect x="57" y="336" width="500" height="13" rx="6.5"/>
+      <rect x="643" y="167" width="500" height="20" rx="10"/>
+      <rect x="643" y="248" width="500" height="20" rx="10"/>
+      <rect x="643" y="329" width="500" height="20" rx="10"/>
+    </g>
+    <rect x="57" y="162" width="306.65" height="13" rx="6.5" fill="url(#ours)"/>
+    <rect x="57" y="220" width="219" height="13" rx="6.5" fill="#838ddd"/>
+    <rect x="57" y="278" width="87.5" height="13" rx="6.5" fill="#9982c8"/>
+    <path d="M132 281v7m0-3.5h25m0-3.5v7" stroke="#e6dbff" stroke-width="2"/>
+    <path d="M58 338v9" stroke="#8a9bb5" stroke-width="4" stroke-linecap="round"/>
+    <rect x="643" y="167" width="382.5" height="20" rx="10" fill="url(#emerald)"/>
+    <rect x="643" y="248" width="305" height="20" rx="10" fill="url(#cyan)"/>
+    <rect x="643" y="329" width="232.5" height="20" rx="10" fill="url(#amber)"/>
+    <g font-size="19" font-weight="700">
+      <text x="57" y="150" fill="#67f4c5">Dual-System VLA (Ours)</text>
+      <text x="57" y="208">RATs</text>
+      <text x="57" y="266">π0.5</text>
+      <text x="57" y="324">OpenVLA / π0</text>
+      <g text-anchor="end">
+        <text x="557" y="150" fill="#67f4c5">61.33%</text>
+        <text x="557" y="208" fill="#bac3ff">43.8%</text>
+        <text x="557" y="266" fill="#cebaf9">~15–20%</text>
+        <text x="557" y="324" fill="#b0bfd7">~0%</text>
+      </g>
+      <text x="643" y="152">Object</text>
+      <text x="643" y="233">Spatial</text>
+      <text x="643" y="314">Goal</text>
+    </g>
+    <g text-anchor="end">
+      <g font-size="18" fill="#b5c7de">
+        <text x="1027" y="152">153 / 200</text>
+        <text x="1027" y="233">122 / 200</text>
+        <text x="1027" y="314">93 / 200</text>
+      </g>
+      <g font-size="24" font-weight="700">
+        <text x="1143" y="152" fill="#60f4c0">76.5%</text>
+        <text x="1143" y="233" fill="#5bdeff">61.0%</text>
+        <text x="1143" y="314" fill="#ffca77">46.5%</text>
+      </g>
+    </g>
+    <text x="600" y="429" text-anchor="middle" font-size="20" fill="#c9d7e9"><tspan fill="#67f4c5" font-weight="700">368 / 600 overall</tspan> · 3 suites × 2 perturbations × 10 tasks × 10 official seeds</text>
+  </g>
+</svg>

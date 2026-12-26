@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Dual-System VLA evaluation architecture</title>
+  <desc id="desc">The local simulator sends observations through the Python SDK. Across the authenticated API, a monitor coordinates reasoning and 3D control. The client executes actions and records the HUD and score locally.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".6">
+      <stop stop-color="#0b1826"/><stop offset=".48" stop-color="#10192e"/><stop offset="1" stop-color="#181c39"/>
+    </linearGradient>
+    <linearGradient id="client" x2=".9" y2=".6">
+      <stop stop-color="#12373f"/><stop offset="1" stop-color="#112836"/>
+    </linearGradient>
+    <linearGradient id="control">
+      <stop stop-color="#114052"/><stop offset="1" stop-color="#122b49"/>
+    </linearGradient>
+    <linearGradient id="reason">
+      <stop stop-color="#352f69"/><stop offset="1" stop-color="#25254d"/>
+    </linearGradient>
+    <linearGradient id="monitor">
+      <stop stop-color="#493440"/><stop offset="1" stop-color="#342a38"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ffa256" stop-opacity=".22"/><stop offset="1" stop-color="#ffa256" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="500" rx="24" fill="url(#night)"/>
+  <rect x="24" y="24" width="388" height="452" rx="21" fill="#0d222f" stroke="#214752"/>
+  <rect x="752" y="24" width="424" height="452" rx="21" fill="#151e39" stroke="#343d62"/>
+  <g font-family="Arial, Liberation Sans, sans-serif" fill="#f1f7ff">
+    <g text-anchor="middle" font-size="23" font-weight="700">
+      <text x="218" y="66" fill="#64ebcb">Judge’s Local Machine</text>
+      <text x="964" y="66" fill="#bcb8ff">Protected Intranet Service</text>
+    </g>
+
+    <!-- Upright arrows link local observations, controls and output. -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+      <path d="M208 174v32m-6-7 6 7 6-7M228 206v-32m-6 7 6-7 6 7M218 304v34m-6-7 6 7 6-7" stroke="#50e3c1"/>
+      <path d="M954 174v32m-6-7 6 7 6-7M974 206v-32m-6 7 6-7 6 7" stroke="#b7a4ff"/>
+      <path d="M954 304v34m-6-7 6 7 6-7M974 338v-34m-6 7 6-7 6 7" stroke="#5dd8ff"/>
+    </g>
+    <g stroke="#27605f" fill="url(#client)">
+      <rect x="44" y="88" width="348" height="86" rx="15"/>
+      <rect x="44" y="208" width="348" height="96" rx="15" stroke="#48d7b8"/>
+      <rect x="44" y="340" width="348" height="110" rx="15"/>
+    </g>
+    <rect x="772" y="88" width="384" height="86" rx="15" fill="url(#reason)" stroke="#655baf"/>
+    <rect x="772" y="208" width="384" height="96" rx="15" fill="url(#monitor)" stroke="#e5a358"/>
+    <rect x="772" y="340" width="384" height="110" rx="15" fill="url(#control)" stroke="#3488a8"/>
+    <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#63efcb">
+        <path d="m83 113 17 9v18l-17 9-17-9v-18Zm0 36v-18l-17-9m17 9 17-9"/>
+        <path d="m74 246-10 10 10 10m18-20 10 10-10 10m-5-26-8 32"/>
+        <rect x="65" y="380" width="36" height="25" rx="4"/>
+        <path d="M83 380v25m-9 7h18m-9-7v7"/>
+      </g>
+      <g stroke="#beacff">
+        <path d="M791 131q20-28 40 0-20 28-40 0Z"/>
+        <circle cx="811" cy="131" r="6"/>
+      </g>
+      <g stroke="#ffbd69">
+        <path d="M794 250a18 18 0 0 1 31-6l3 6m-1-10 1 10-10-1m10 13a18 18 0 0 1-31 6l-3-6m1 10-1-10 10 1"/>
+        <circle cx="811" cy="256" r="4" fill="#ffbd69"/>
+      </g>
+      <g stroke="#5cddff">
+        <path d="M811 397v-22m-5 6 5-6 5 6m-5 16-18 11m2-8-2 8 8 1m10-12 18 11m-8 1 8-1-2-8"/>
+        <circle cx="811" cy="397" r="3" fill="#5cddff"/>
+      </g>
+    </g>
+    <g font-size="20" font-weight="700">
+      <text x="120" y="127">LIBERO / LIBERO-PRO</text>
+      <text x="120" y="251">Open Python SDK</text>
+      <text x="120" y="389">Dual-View HUD</text>
+      <text x="120" y="415">&amp; Local Scorer</text>
+      <text x="848" y="127" fill="#c9baff">System 2</text>
+      <text x="848" y="251" fill="#ffcc83">Asynchronous</text>
+      <text x="848" y="277">Closed-Loop Monitor</text>
+      <text x="848" y="375" fill="#68e3ff">System 1</text>
+      <text x="848" y="401">15.4M 3D Visuomotor Policy</text>
+    </g>
+    <g font-size="17" fill="#c8d9eb">
+      <text x="120" y="152">MuJoCo simulation</text>
+      <text x="120" y="277">Session and control loop</text>
+      <text x="848" y="152">Deliberative Reasoning</text>
+      <text x="848" y="428">Full 6-DoF SO(3) · Zero Task Text</text>
+    </g>
+
+    <!-- The API is the only route across the boundary. -->
+    <g text-anchor="middle">
+      <ellipse cx="582" cy="92" rx="150" ry="92" fill="url(#halo)"/>
+      <path d="M582 22v22m0 106v34m0 50v44m0 49v52m0 40v56" stroke="#ffb06a" stroke-width="2" stroke-dasharray="5 6"/>
+      <path d="m582 46 22 8v15q-1 17-22 28-21-11-22-28V54Z" fill="#503646" stroke="#ffbc71" stroke-width="2.5"/>
+      <path d="m572 70 7 7 13-15" fill="none" stroke="#ffd189" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+      <g fill="#ffca81" font-weight="700" font-size="19">
+        <text x="582" y="120">Protected Intranet</text>
+        <text x="582" y="143">API Boundary</text>
+      </g>
+      <g font-size="18" font-weight="700">
+        <text x="582" y="205" fill="#7defd4">RGB-D + Pose + Instruction</text>
+        <text x="582" y="318" fill="#81dcff">7-DoF Actions + Sanitized HUD</text>
+      </g>
+      <path d="M392 226h367" stroke="#5fe7c8" stroke-width="3"/>
+      <path d="m757 219 15 7-15 7Z" fill="#5fe7c8"/>
+      <path d="M772 286H405" stroke="#59ccff" stroke-width="3"/>
+      <path d="m407 279-15 7 15 7Z" fill="#59ccff"/>
+      <rect x="447" y="379" width="270" height="40" rx="20" fill="#322737" stroke="#926147"/>
+      <text x="582" y="405" font-weight="700" font-size="16" fill="#ffcf90">Bearer Auth · Protocol v1.0</text>
+    </g>
+  </g>
+</svg>

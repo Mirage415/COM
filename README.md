@@ -1,20 +1,87 @@
-# Dual-System VLA
+<p align="center">
+  <img src="assets/hero_banner.svg" width="100%" alt="Dual-System VLA — Deliberative Visual Reasoning × Lightweight 3D Visuomotor Control">
+</p>
+<p align="center">
+  <a href="#verified-benchmark-highlights"><img alt="LIBERO-PRO 61.33% #2" src="https://img.shields.io/badge/LIBERO--PRO-61.33%25%20%232-10b981?labelColor=18243b"></a>
+  <a href="#philosophy"><img alt="System 1 15.4M" src="https://img.shields.io/badge/System%201-15.4M-0891b2?labelColor=18243b"></a>
+  <a href="#physical-tracking"><img alt="6-DoF SO(3)" src="https://img.shields.io/badge/6--DoF-SO%283%29-8b5cf6?labelColor=18243b"></a>
+  <a href="#quickstart"><img alt="Python 3.8+" src="https://img.shields.io/badge/Python-3.8%2B-3574c4?labelColor=18243b"></a>
+  <a href="#tests"><img alt="just test" src="https://img.shields.io/badge/just-test-0d9488?labelColor=18243b"></a>
+  <a href="#connect-to-the-service"><img alt="Intranet API v1.0" src="https://img.shields.io/badge/Intranet%20API-v1.0-f59e0b?labelColor=18243b"></a>
+</p>
+<p align="center">
+  <strong>Run MuJoCo locally. Watch both cameras. Score each episode on your machine.</strong>
+</p>
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#verified-benchmark-highlights">Results</a> ·
+  <a href="#real-mujoco-rollouts">Rollouts</a> ·
+  <a href="#batch-evaluation">Batch evaluation</a> ·
+  <a href="#custom-policies">Custom policies</a>
+</p>
 
-**368 / 600 successful episodes · 61.33% on LIBERO-PRO · #2 at the reported leaderboard snapshot**
+## Quickstart
 
-Run a manipulation task in local MuJoCo, watch both cameras and inspect the score after each episode. The protected intranet service supplies actions. The local simulator determines success.
+From the repository root, run these commands with [Just](https://github.com/casey/just) and [uv](https://github.com/astral-sh/uv). The offline demo needs no token, GPU or simulator.
 
-[Quickstart](#quickstart) · [Architecture](#architecture) · [Benchmark](#verified-benchmark-highlights) · [Rollouts](#real-mujoco-rollouts) · [Batch evaluation](#batch-evaluation) · [Custom policies](#custom-policies)
+```bash
+just test   # Run the offline SDK and protocol tests
+just demo   # Record artifacts/demo.gif and artifacts/demo.json
+```
+
+> [!TIP]
+> Run `just` to list the recipes. The first run may download Python packages. For a fully offline run, install the dependencies first in an active virtual environment. The SDK uses Python 3.8+, NumPy, Pillow and Requests.
+
+<details>
+<summary><strong>Plain Python setup and commands</strong></summary>
+
+In a virtual environment, install the SDK with pytest and run the same checks.
+
+```bash
+python -m pip install -e '.[test]'
+python -m pytest -q
+python examples/run_demo.py --mock --dry-run-sim \
+  --video-out artifacts/demo.gif --json-out artifacts/demo.json
+```
+
+For MP4 support, run `just install` or `python -m pip install -e '.[video]'`. The Python CLI defaults to `artifacts/demo.mp4` and falls back to GIF if the video dependencies are unavailable. The `just demo` recipe always requests a GIF.
+
+</details>
+
+### Dual-view HUD preview
+
+<p align="center">
+  <img src="assets/demo_hud_preview.gif" width="800" alt="Animated offline HUD showing the agent and wrist views, amber planning badge, emerald autonomous badge, step progress, latency and cumulative System 2 calls">
+  <br>
+  <sub>24 synthetic steps · Amber marks System 2 planning. Emerald marks System 1 control.</sub>
+</p>
+
+To reproduce the 24-step preview, run `python examples/run_demo.py --mock --dry-run-sim --max-steps 24 --video-out artifacts/preview.gif`.
+
+Watch the step counter advance with each control. The mode and latency update when a new action chunk arrives. Add `--live` to the Python command for a desktop preview with Tk.
+
+> [!NOTE]
+> The preview uses the offline mock policy. Synthetic runs ignore actions and record `success: null`. They never count toward success rate. Real runs use the same recorder with MuJoCo camera images.
 
 ## Philosophy
 
-A robot needs time to reason about an unfamiliar scene and fast feedback to move through it. We separate these responsibilities so the pace of visual reasoning does not dictate the pace of physical control.
+**Dual-System VLA** separates slow, general-purpose visual reasoning from fast 3D control. A robot can keep moving while it reassesses an unfamiliar scene.
 
-- **System 2** uses general-purpose visual reasoning to interpret the instruction and the scene. It can reassess the task as the scene changes.
-- **System 1** is a lightweight, task-agnostic 3D visuomotor controller with approximately **15.4M parameters**. It provides full 6-DoF control, including SO(3) rotation, with zero task-text conditioning and zero hardcoded gripper overrides.
-- **An asynchronous closed-loop monitor** coordinates the two systems. Fresh observations let the system revisit a decision during execution, especially when objects, spatial relations or goals differ from familiar arrangements.
+- **System 2 · Reasoning** interprets the instruction and visual scene. It can revisit a decision as the task unfolds.
+- **System 1 · Control** is a lightweight, task-agnostic 3D visuomotor controller with approximately **15.4M parameters**. It provides full 6-DoF control, including SO(3) rotation, with zero task-text conditioning and zero hardcoded gripper overrides.
+- **Asynchronous closed-loop monitoring** coordinates the two systems using fresh observations. This supports out-of-distribution generalization when objects, spatial relations or goals change.
 
 ## Architecture
+
+![Local MuJoCo, SDK, HUD and scorer connected through the authenticated API to System 2, the asynchronous monitor and System 1](assets/architecture.svg)
+
+*The protected service supplies actions. Your simulator executes them, evaluates success and records the replay locally.*
+
+The SDK opens one session per episode. Each request carries the current step, upright agent and wrist RGB, optional metric agent depth, a camera matrix, tool pose and gripper positions. Each control has six motion components plus a gripper command. The client executes controls in order, stops at task success or the step limit, then closes the session.
+
+<details>
+<summary>Mermaid architecture</summary>
 
 ```mermaid
 flowchart LR
@@ -39,6 +106,8 @@ flowchart LR
     A -->|Actions and HUD status| C
 ```
 
+</details>
+
 <details>
 <summary>Plain-text architecture</summary>
 
@@ -55,11 +124,18 @@ MuJoCo -- sensors --> SDK -- instruction + obs ---> | Evaluation API
 ```
 </details>
 
-The SDK opens one session per episode. Each request carries the current step, upright agent and wrist RGB, optional metric agent depth, a camera matrix, tool pose and gripper positions. The client executes returned controls in order, stopping immediately at task success or the step limit. It then closes the session. Video encoding and scoring stay local.
-
 ## Verified benchmark highlights
 
 ### LIBERO-PRO · out-of-distribution manipulation
+
+**368 successes in 600 episodes (61.33%)** placed Dual-System VLA **#2** in the team's recorded public leaderboard comparison, **17.5 percentage points** above RATs.
+
+![LIBERO-PRO selected leaderboard results and success rates by suite, with all bars on a 0–100% scale](assets/benchmark_liberopro.svg)
+
+*Each suite covers Swap and Task perturbations. The interval on the π0.5 bar shows the reported approximate range.*
+
+<details>
+<summary>Benchmark tables and evaluation scope</summary>
 
 The team's official run covers **3 suites × 2 perturbations (Swap and Task) × 10 tasks × 10 official seeds**. Each suite contributes 200 episodes.
 
@@ -77,11 +153,18 @@ The team's official run covers **3 suites × 2 perturbations (Swap and Task) × 
 | π0.5 | ~15–20% |
 | OpenVLA / π0 | ~0% |
 
-The margin over RATs is **+17.5 percentage points**. The rank and baseline figures reflect the team's recorded public leaderboard comparison. The [LIBERO-PRO project](https://github.com/Zxy-MLlab/LIBERO-PRO) describes the benchmark. A local subset only measures the tasks, initial states, seeds and step budget selected for that run.
+The [LIBERO-PRO project](https://github.com/Zxy-MLlab/LIBERO-PRO) describes the benchmark. Local subset results depend on the tasks, initial states, seeds and step budget you select.
 
-### System 1 v3.1 · physical tracking
+</details>
 
-A separate **30-step closed-loop** tracking evaluation measured the next-generation controller.
+### Physical tracking
+
+![System 1 v3.1 physical tracking over 30 closed-loop steps, gripper compliance and median pose errors](assets/s1_precision.svg)
+
+*System 1 v3.1 was evaluated separately in a 30-step closed-loop physical tracking test.*
+
+<details>
+<summary>Tracking results in numbers</summary>
 
 | Measure | Result |
 | :--- | ---: |
@@ -89,20 +172,9 @@ A separate **30-step closed-loop** tracking evaluation measured the next-generat
 | Median 3D position error | **12.8 mm** |
 | Median 3D rotation error | **2.01°** |
 
-## Quickstart
+</details>
 
-From the repository root, use Python 3.8+ in a virtual environment. The offline check needs only NumPy, Pillow and Requests.
-
-```bash
-python -m pip install -e .
-python examples/run_demo.py --mock --dry-run-sim
-```
-
-Open `artifacts/demo.gif` and `artifacts/demo.json`. With the optional video dependencies installed, the default replay is `artifacts/demo.mp4`. Request a GIF explicitly with `--video-out artifacts/demo.gif`.
-
-```bash
-python -m pip install -e '.[video]'
-```
+## Connect to the service
 
 | Policy | Environment | What the run checks |
 | :--- | :--- | :--- |
@@ -111,22 +183,31 @@ python -m pip install -e '.[video]'
 | `--mock` | Local MuJoCo | Simulator setup and recording with dummy actions |
 | Remote | Local MuJoCo | Actual task execution and local success checks |
 
-Synthetic runs use a moving test scene, ignore actions and record `success: null`. They never count toward success rate. Mock runs are labeled in the HUD and reports.
-
-### Connect to the service
-
 Request the endpoint and session token from the organizers. On the authorized network, replace the placeholder below. The health probe needs no token. This Bash example reads the token without echoing it or putting it in shell history.
 
 ```bash
 export DUAL_VLA_API_URL='http://<intranet-api-host>:18888'
-python examples/run_demo.py --check-health
+just health
 read -rsp 'Evaluation token: ' DUAL_VLA_TOKEN
 echo
 export DUAL_VLA_TOKEN
+just eval-dry   # 15 synthetic steps against the remote service
+```
+
+To override the endpoint or budget, run `just health "$DUAL_VLA_API_URL"` or `just eval-dry "$DUAL_VLA_API_URL" 5`. Both recipes default to the local loopback service on port 18888 when the URL is unset.
+
+<details>
+<summary>Plain Python connection checks</summary>
+
+```bash
+python examples/run_demo.py --check-health
 python examples/run_demo.py --dry-run-sim --max-steps 5
 ```
 
-The CLI also accepts `--api-url` and `--token`. Prefer the environment for credentials. Use the organizer-provided secure connection. Plain HTTP does not encrypt the bearer token or images.
+</details>
+
+> [!IMPORTANT]
+> The CLI accepts `--api-url` and `--token`. Prefer the environment for credentials. Use the organizer-provided secure connection. Plain HTTP does not encrypt the bearer token or images.
 
 | Protocol 1.0 endpoint | Purpose |
 | :--- | :--- |
@@ -139,11 +220,17 @@ Session requests use bearer authentication and JSON. The default timeout is 90 s
 
 ## Real MuJoCo rollouts
 
-Use a dedicated simulator environment with either [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) or [LIBERO-PRO](https://github.com/Zxy-MLlab/LIBERO-PRO). Both provide the `libero` import. Follow the selected project's installation and asset instructions, including its compatible MuJoCo, robosuite and PyTorch versions. For PRO, download the official [BDDL and initial-state assets](https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro). Install this SDK into that same environment with `python -m pip install -e '.[video]'`.
+Use a dedicated simulator environment with either [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) or [LIBERO-PRO](https://github.com/Zxy-MLlab/LIBERO-PRO). Both provide the `libero` import. Follow the selected project's installation and asset instructions, including its compatible MuJoCo, robosuite and PyTorch versions. For PRO, download the official [BDDL and initial-state assets](https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro). Install this SDK into that same environment with `just install` or `python -m pip install -e '.[video]'`.
 
 On a headless EGL-capable machine, set `MUJOCO_GL=egl` before launch. First try a short run with `--mock` to verify rendering without a service session.
 
 ### Standard suite
+
+```bash
+just eval-libero libero_spatial 0 3 300
+```
+
+The arguments are suite, task ID, seed and maximum steps. Run `just eval-libero` to use the values above. For custom output paths, use the Python CLI.
 
 ```bash
 python examples/run_demo.py \
@@ -153,7 +240,16 @@ python examples/run_demo.py \
 
 ### Explicit LIBERO-PRO task
 
-Replace the example paths with a matching task and initial-state archive. **Use only trusted archives.** Loading legacy `.pruned_init` files can execute serialized Python code.
+Replace the example paths with a matching task and initial-state archive. The last two arguments are seed and maximum steps.
+
+```bash
+just eval-pro assets/swap/task.bddl assets/swap/task.pruned_init 3 300
+```
+
+> [!IMPORTANT]
+> Use only trusted archives. Loading legacy `.pruned_init` files can execute serialized Python code.
+
+For an exact initial-state index and custom paths, use the Python CLI.
 
 ```bash
 python examples/run_demo.py \
@@ -221,11 +317,15 @@ Each action row contains three translation controls, three rotation controls and
 
 ## Tests
 
+Run `just test` or invoke uv directly.
+
 ```bash
 uv run --with numpy --with pillow --with requests --with pytest pytest -q
 ```
 
 The suite runs offline with an in-process HTTP server and simulator fixtures. No credentials, display or MuJoCo installation are needed.
+
+Run `just clean` to remove generated replays and reports under `artifacts/` and clear local Python caches. Save any results you want to keep first.
 
 ## Access and license
 
