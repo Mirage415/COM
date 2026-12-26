@@ -5,7 +5,7 @@
   <a href="#philosophy"><img alt="COM · Count on Me" src="https://img.shields.io/badge/COM-Count%20on%20Me-54e3c5?labelColor=18243b"></a>
   <a href="#verified-benchmark-highlights"><img alt="LIBERO-PRO 61.33% #2" src="https://img.shields.io/badge/LIBERO--PRO-61.33%25%20%232-10b981?labelColor=18243b"></a>
   <a href="#philosophy"><img alt="System 1 15.4M" src="https://img.shields.io/badge/System%201-15.4M-0891b2?labelColor=18243b"></a>
-  <a href="#physical-tracking"><img alt="6-DoF SO(3)" src="https://img.shields.io/badge/6--DoF-SO%283%29-8b5cf6?labelColor=18243b"></a>
+  <a href="#system-1--compact-6-dof-control"><img alt="6-DoF SO(3)" src="https://img.shields.io/badge/6--DoF-SO%283%29-8b5cf6?labelColor=18243b"></a>
   <a href="#quickstart"><img alt="Python 3.8+" src="https://img.shields.io/badge/Python-3.8%2B-3574c4?labelColor=18243b"></a>
   <a href="#tests"><img alt="just test" src="https://img.shields.io/badge/just-test-0d9488?labelColor=18243b"></a>
   <a href="#connect-to-the-service"><img alt="Intranet API v1.0" src="https://img.shields.io/badge/Intranet%20API-v1.0-f59e0b?labelColor=18243b"></a>
@@ -67,11 +67,13 @@ Watch the step counter advance with each control. The mode and latency update wh
 
 ## Philosophy
 
-**COM (Count on Me)** is a Dual-System VLA architecture that separates slow, general-purpose visual reasoning from fast, dependable 3D control. A robot can keep moving while it reassesses an unfamiliar scene.
+General-purpose robotic manipulation demands both **open-world semantic reasoning** and **fast, dependable 3D physical control**. Monolithic policies couple both into a single slow loop and struggle when objects, spatial layouts, or task goals shift out of distribution.
 
-- **System 2 · Reasoning** interprets the instruction and visual scene. It can revisit a decision as the task unfolds.
-- **System 1 · Control** is a lightweight, task-agnostic 3D visuomotor controller with approximately **15.4M parameters**. It delivers full 6-DoF control—including SO(3) rotation and end-to-end learned gripper execution—driven directly by 3D visual-geometric perception.
-- **Asynchronous closed-loop monitoring** coordinates the two systems using fresh observations. This supports out-of-distribution generalization when objects, spatial relations or goals change.
+**COM (Count on Me)** resolves this tension by decoupling intelligence across two complementary timescales—so the robot thinks at the pace of semantics and acts at the pace of physics:
+
+- **System 2 · Deliberative Reasoning** interprets open-ended instructions and unfamiliar scenes through general-purpose visual reasoning, reassessing the plan whenever the environment evolves.
+- **System 1 · Dependable 3D Control** is a compact **15.4M-parameter** visual-geometric policy that translates high-level intent into smooth, real-time, full **6-DoF SO(3)** execution you can count on.
+- **Asynchronous Closed-Loop Monitoring** continuously coordinates System 2 and System 1 on live observations, enabling rapid adaptation and strong out-of-distribution generalization across novel objects, layouts, and goals.
 
 ## Architecture
 
@@ -158,18 +160,18 @@ The [LIBERO-PRO project](https://github.com/Zxy-MLlab/LIBERO-PRO) describes the 
 
 </details>
 
-### Physical tracking
+### System 1 · Compact 6-DoF Control
 
-![COM System 1 v3.1 physical tracking over 30 closed-loop steps, gripper compliance and median pose errors](assets/s1_precision.svg)
+![COM System 1 v3.1 compact 15.4M 6-DoF visuomotor control and 30-step closed-loop tracking accuracy](assets/s1_precision.svg)
 
-*System 1 v3.1 was evaluated separately in a 30-step closed-loop physical tracking test.*
+*System 1 v3.1 pairs a compact 15.4M visuomotor backbone with centimeter-scale 6-DoF precision in a 30-step closed-loop physical tracking evaluation.*
 
 <details>
-<summary>Tracking results in numbers</summary>
+<summary>Control metrics in numbers</summary>
 
 | Measure | Result |
 | :--- | ---: |
-| End-to-end learned gripper compliance | **100%** |
+| System 1 parameter footprint | **~15.4M** |
 | Median 3D position error | **12.8 mm** |
 | Median 3D rotation error | **2.01°** |
 

@@ -89,13 +89,13 @@
         </g>
         <g transform="translate(312 224)">
           <rect width="253" height="96" rx="22" fill="#102b44" stroke="#255379"/>
-          <text x="22" y="44" font-size="34" fill="#5edcff">15.4M</text>
-          <text x="22" y="73" font-size="16" fill="#d5ecff">Lightweight S1 Params</text>
+          <text x="22" y="44" font-size="34" fill="#5edcff">+17.5 pts</text>
+          <text x="22" y="73" font-size="16" fill="#d5ecff">Lead Over RATs on OOD</text>
         </g>
         <g transform="translate(579 224)">
           <rect width="268" height="96" rx="22" fill="#272447" stroke="#504985"/>
-          <text x="22" y="44" font-size="34" fill="#c2a5ff">100%</text>
-          <text x="22" y="73" font-size="16" fill="#ede5ff">Learned Gripper Control</text>
+          <text x="22" y="44" font-size="34" fill="#c2a5ff">15.4M</text>
+          <text x="22" y="73" font-size="16" fill="#ede5ff">Compact 3D System 1</text>
         </g>
         <g transform="translate(861 224)">
           <rect width="299" height="96" rx="22" fill="#302739" stroke="#6e5142"/>
