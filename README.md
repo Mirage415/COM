@@ -3,6 +3,7 @@
 </p>
 <p align="center">
   <a href="#philosophy"><img alt="COM · Count on Me" src="https://img.shields.io/badge/COM-Count%20on%20Me-54e3c5?labelColor=18243b"></a>
+  <a href="http://10.209.90.26:18090/"><img alt="Watch Overview Video" src="https://img.shields.io/badge/Overview%20Video-Watch%20(Intranet)-10b981?logo=youtube&logoColor=white&labelColor=18243b"></a>
   <a href="#verified-benchmark-highlights"><img alt="LIBERO-PRO 61.33% #2" src="https://img.shields.io/badge/LIBERO--PRO-61.33%25%20%232-10b981?labelColor=18243b"></a>
   <a href="#philosophy"><img alt="System 1 15.4M" src="https://img.shields.io/badge/System%201-15.4M-0891b2?labelColor=18243b"></a>
   <a href="#system-1--compact-6-dof-control"><img alt="6-DoF SO(3)" src="https://img.shields.io/badge/6--DoF-SO%283%29-8b5cf6?labelColor=18243b"></a>
@@ -14,6 +15,7 @@
   <strong>Evaluate COM in local MuJoCo. Watch both cameras and score each episode on your machine.</strong>
 </p>
 <p align="center">
+  <a href="#overview-video">Overview Video</a> ·
   <a href="#live-libero-pro-ood-rollouts">Live Demos</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="#architecture">Architecture</a> ·
@@ -21,6 +23,18 @@
   <a href="#real-mujoco-rollouts">Rollouts</a> ·
   <a href="#batch-evaluation">Batch evaluation</a> ·
   <a href="#custom-policies">Custom policies</a>
+</p>
+
+## Overview Video
+
+<p align="center">
+  <a href="http://10.209.90.26:18090/">
+    <img src="assets/video_poster.jpg" width="760" alt="COM (Count on Me) — Watch the 2:51 Overview &amp; System Demo Video on the Intranet Page">
+  </a>
+  <br>
+  <strong><a href="http://10.209.90.26:18090/">▶ Watch Full Overview &amp; System Demo Video (02:51 · Intranet Page)</a></strong>
+  <br>
+  <sub>Interactive chapter playback on the local intranet · <code>http://10.209.90.26:18090/</code></sub>
 </p>
 
 ## Live LIBERO-PRO OOD Rollouts
